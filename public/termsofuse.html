@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Use | Gloombook</title>
+  <link rel="icon" type="image/jpg" href="./images/logo.jpeg">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/65f33feb35.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #0a0a0a;
+      --muted: #64748b;
+      --brand-red: #ff4d4d;
+      --border: #f1f5f9;
+      --max-width: 1000px;
+    }
+
+    * { box-sizing: border-box; outline: none; margin: 0; padding: 0; }
+    html, body { overflow-x: hidden; max-width: 100%; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.2, 1, 0.3, 1); }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+    .decorator-blob {
+      position: fixed;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(255, 77, 77, 0.06) 0%, transparent 70%);
+      border-radius: 50%; z-index: -1; filter: blur(40px);
+      pointer-events: none; max-width: 50vw; max-height: 50vw;
+    }
+
+    /* HEADER */
+    .site-header {
+      position: fixed; top: 0; left: 0; width: 100%; height: 72px;
+      background: rgba(255,255,255,0.9); backdrop-filter: blur(20px);
+      z-index: 1000; display: flex; justify-content: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      width: 100%; padding: 0 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    @media (min-width: 768px) { .header-inner { padding: 0 40px; } }
+    @media (min-width: 1200px) { .header-inner { padding: 0 60px; } }
+    .logo-text { font-size: 20px; font-weight: 800; text-transform: uppercase; text-decoration: none; color: var(--text); letter-spacing: -1px; }
+
+    /* MAIN */
+    .main-content {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 120px 20px 80px;
+      width: 100%;
+    }
+    @media (min-width: 768px) { .main-content { padding: 140px 24px 80px; } }
+
+    /* HERO */
+    .hero-section { text-align: center; margin-bottom: 70px; }
+    .hero-title { font-size: clamp(32px, 9vw, 76px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 20px; }
+    .hero-title span { color: var(--brand-red); display: inline-block; }
+
+    /* PILL */
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 16px; background: #f8fafc;
+      border: 1px solid var(--border); border-radius: 99px;
+      font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 24px;
+    }
+    .pill-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--brand-red); flex-shrink: 0;
+      animation: sparkle 2s infinite ease-in-out;
+    }
+    @keyframes sparkle {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.2); box-shadow: 0 0 12px var(--brand-red); }
+    }
+
+    /* SUMMARY CARDS (top 3) */
+    .card-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 70px; }
+    @media (min-width: 600px) { .card-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+
+    .ui-card {
+      background: #ffffff; border: 1px solid var(--border);
+      padding: 28px 22px; border-radius: 24px;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    @media (min-width: 768px) {
+      .ui-card { padding: 36px 28px; border-radius: 28px; }
+      .ui-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.05); border-color: var(--text); }
+      .ui-card:hover .icon-box { transform: scale(1.1) rotate(5deg); background: var(--brand-red); color: white; }
+    }
+    .icon-box {
+      width: 48px; height: 48px; background: #fff5f5; color: var(--brand-red);
+      border-radius: 14px; display: flex; align-items: center; justify-content: center;
+      font-size: 20px; margin-bottom: 18px; transition: 0.3s; flex-shrink: 0;
+    }
+    .ui-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+    .ui-card p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+    /* SECTION DIVIDER */
+    .section-label {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 32px;
+    }
+    .section-label span {
+      text-transform: uppercase; font-size: 11px; font-weight: 900;
+      letter-spacing: 0.18em; color: var(--brand-red); white-space: nowrap;
+    }
+    .section-label::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+
+    /* TERMS SECTIONS */
+    .terms-section {
+      margin-bottom: 60px;
+    }
+
+    .terms-block {
+      background: #ffffff; border: 1px solid var(--border);
+      border-radius: 24px; padding: 28px 24px;
+      margin-bottom: 16px;
+      transition: box-shadow 0.3s;
+    }
+    @media (min-width: 768px) { .terms-block { padding: 36px 32px; border-radius: 28px; } }
+    .terms-block:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.04); }
+
+    .terms-block-header {
+      display: flex; align-items: flex-start; gap: 16px; margin-bottom: 16px;
+    }
+    .terms-block h3 {
+      font-size: clamp(17px, 2.5vw, 21px); font-weight: 800;
+      letter-spacing: -0.02em; line-height: 1.2;
+    }
+    .terms-block p {
+      font-size: 15px; color: var(--muted); line-height: 1.8; margin-bottom: 14px;
+    }
+    .terms-block p:last-child { margin-bottom: 0; }
+    .terms-block ul {
+      list-style: none; padding: 0; margin: 12px 0;
+    }
+    .terms-block ul li {
+      font-size: 15px; color: var(--muted); line-height: 1.7;
+      padding: 6px 0 6px 22px; position: relative;
+    }
+    .terms-block ul li::before {
+      content: '→'; position: absolute; left: 0;
+      color: var(--brand-red); font-size: 13px; top: 8px;
+    }
+
+    /* 2-col grid for paired sections */
+    .terms-grid-2 {
+      display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 16px;
+    }
+    @media (min-width: 768px) { .terms-grid-2 { grid-template-columns: 1fr 1fr; } }
+
+    /* HIGHLIGHT BOX */
+    .highlight-box {
+      background: #fff5f5; border: 1px solid #fecaca;
+      border-radius: 16px; padding: 20px 22px; margin: 16px 0;
+      font-size: 14px; color: #7f1d1d; line-height: 1.7;
+    }
+    .highlight-box strong { color: var(--brand-red); }
+
+    /* CTA */
+    .cta-block {
+      text-align: center; padding: 60px 20px;
+      background: #f8fafc; border-radius: 32px; margin-top: 60px;
+    }
+    .cta-block h2 { font-size: clamp(22px, 5vw, 36px); font-weight: 800; letter-spacing: -1px; margin-bottom: 12px; }
+    .cta-block p { color: var(--muted); font-size: 16px; margin-bottom: 28px; }
+    .btn-back {
+      display: inline-block; background: var(--text); color: white;
+      padding: 16px 36px; border-radius: 18px; text-decoration: none;
+      font-weight: 800; font-size: 15px; transition: 0.3s;
+    }
+    .btn-back:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+
+    /* FOOTER */
+    .footer {
+      width: 100%; padding: 32px 20px;
+      border-top: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      gap: 16px; align-items: center;
+      color: var(--muted); font-size: 12px; font-weight: 600;
+    }
+    @media (min-width: 768px) { .footer { flex-direction: row; justify-content: space-between; padding: 40px 60px; } }
+    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+    .footer-links a { text-decoration: none; color: inherit; transition: 0.2s; }
+    .footer-links a:hover { color: var(--brand-red); }
+    /* BACK TO TOP */
+    .back-to-top {
+      position: fixed;
+      bottom: 28px;
+      right: 24px;
+      width: 48px; height: 48px;
+      background: var(--text);
+      color: white;
+      border: none; cursor: pointer;
+      border-radius: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.3s ease, transform 0.3s ease, background 0.2s;
+      z-index: 999;
+      pointer-events: none;
+    }
+    .back-to-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .back-to-top:hover {
+      background: var(--brand-red);
+      transform: translateY(-3px);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="decorator-blob" id="blob1" style="top: 10%; right: 0; transform: translateX(30%);"></div>
+  <div class="decorator-blob" id="blob2" style="top: 60%; left: 0; transform: translateX(-30%);"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo-text">Gloombook</a>
+      <nav>
+        <a href="index.html" style="text-decoration: none; color: #475569; font-size: 13px; font-weight: 600;">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <!-- HERO -->
+    <section class="hero-section reveal">
+      <div class="pill"><span class="pill-dot"></span><span>Last Updated: February 2026 &nbsp;•&nbsp; Governing Jurisdiction: India</span></div>
+      <h1 class="hero-title">Terms of <br><span id="dynamic-text">Use.</span></h1>
+      <p style="color: var(--muted); font-size: clamp(16px, 4vw, 20px); max-width: 680px; margin: 0 auto;">
+        These terms govern your use of Gloombook — a creative sanctuary for audio, video, and writing. Please read them carefully before using our platform.
+      </p>
+    </section>
+
+    <!-- SUMMARY CARDS -->
+    <div class="card-grid">
+      <div class="ui-card reveal">
+        <div class="icon-box"><i class="fa-solid fa-user-check"></i></div>
+        <h3>Who Can Use Gloombook</h3>
+        <p>You must be at least 13 years old. If you're under 18, a parent or guardian must review and agree to these terms on your behalf.</p>
+      </div>
+      <div class="ui-card reveal">
+        <div class="icon-box"><i class="fa-solid fa-palette"></i></div>
+        <h3>Your Content, Your Rights</h3>
+        <p>You retain full ownership of everything you create and upload. We only use a limited license to display and distribute your work on our platform.</p>
+      </div>
+      <div class="ui-card reveal">
+        <div class="icon-box"><i class="fa-solid fa-handshake"></i></div>
+        <h3>Community Standards</h3>
+        <p>Gloombook is a sanctuary for creativity. Harassment, hate speech, spam, or illegal content will result in immediate account termination.</p>
+      </div>
+    </div>
+
+    <!-- SECTION 1: ACCEPTANCE -->
+    <section class="terms-section reveal">
+      <div class="section-label"><span>Section 1</span></div>
+      <div class="terms-block">
+        <div class="terms-block-header">
+          <div class="icon-box"><i class="fa-solid fa-file-signature"></i></div>
+          <h3>Acceptance of Terms</h3>
+        </div>
+        <p>By accessing or using Gloombook — whether through our website, mobile application, or any associated services — you confirm that you have read, understood, and agree to be bound by these Terms of Use ("Terms") and our Privacy Policy.</p>
+        <p>If you do not agree with any part of these Terms, you must not access or use Gloombook. Your continued use of the platform after any update to these Terms constitutes your acceptance of the revised version.</p>
+        <p>These Terms apply to all visitors, registered users, and anyone who accesses or uses our services in any capacity.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ELIGIBILITY -->
+    <section class="terms-section reveal">
+      <div class="section-label"><span>Section 2</span></div>
+      <div class="terms-block">
+        <div class="terms-block-header">
+          <div class="icon-box"><i class="fa-solid fa-id-card"></i></div>
+          <h3>Eligibility & Account Registration</h3>
+        </div>
+        <p>To use Gloombook, you must meet the following requirements:</p>
+        <ul>
+          <li>You must be at least 13 years of age. Users between 13 and 17 must have parental or guardian consent.</li>
+          <li>You must provide accurate, current, and complete information during registration and keep your account details up to date.</li>
+          <li>You must not have been previously banned or removed from Gloombook for violating our Terms.</li>
+          <li>You must be legally permitted to enter into a binding agreement. Under the Indian Contract Act, 1872, you confirm that you are of sound mind and not disqualified from contracting by any law to which you are subject.</li>
+        </ul>
+        <p>You are responsible for maintaining the confidentiality of your account credentials and for all activity that occurs under your account. You agree to notify us immediately at <strong><a href="mailto:support@gloombook.com" style="color:inherit;"><!--email_off-->support@gloombook.com<!--/email_off--></a></strong> if you suspect any unauthorised access to your account.</p>
+        <p>Gloombook reserves the right to refuse registration or cancel accounts at its sole discretion.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 3 & 4: 2-col -->
+    <section class="terms-section reveal">
+      <div class="section-label"><span>Sections 3 & 4</span></div>
+      <div class="terms-grid-2">
+        <div class="terms-block">
+          <div class="terms-block-header">
+            <div class="icon-box"><i class="fa-solid fa-copyright"></i></div>
+            <h3>Your Content & Intellectual Property</h3>
+          </div>
+          <p>You retain full ownership and all intellectual property rights to the content you create, upload, or share on Gloombook — including music, audio recordings, written works, and videos.</p>
+          <p>By uploading content, you grant Gloombook a non-exclusive, worldwide, royalty-free, sublicensable license to host, store, display, reproduce, and distribute your content solely for the purpose of operating and improving the platform.</p>
+          <p>This license ends when you delete your content or your account, except where your content has been shared by others, in which case the license continues until all such copies have been removed.</p>
+          <p>You confirm that you own or have the necessary rights, licences, and permissions to upload and share all content you post on Gloombook.</p>
+        </div>
+        <div class="terms-block">
+          <div class="terms-block-header">
+            <div class="icon-box"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3>Gloombook's Intellectual Property</h3>
+          </div>
+          <p>All aspects of the Gloombook platform — including but not limited to the website design, logo, interface, software, code, graphics, and written content created by Gloombook — are the exclusive property of Gloombook and are protected by applicable copyright, trademark, and intellectual property laws.</p>
+          <p>You may not copy, reproduce, modify, distribute, or create derivative works from any part of our platform without prior written permission from Gloombook.</p>
+          <p>The Gloombook name, logo, and associated marks are trademarks of Gloombook. Unauthorised use of these marks is strictly prohibited.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: PROHIBITED CONDUCT -->
+    <section class="terms-section reveal">
+      <div class="section-label"><span>Section 5</span></div>
+      <div class="terms-block">
+        <div class="terms-block-header">
+          <div class="icon-box"><i class="fa-solid fa-ban"></i></div>
+          <h3>Prohibited Conduct & Content</h3>
+        </div>
+        <p>Gloombook is built as a sanctuary for genuine creative expression. To protect the integrity of this space, the following conduct is strictly prohibited:</p>
+        <ul>
+          <li>Uploading, sharing, or distributing content that is unlawful, defamatory, obscene, pornographic, or promotes violence or discrimination based on race, gender, religion, nationality, disability, sexual orientation, or age.</li>
+          <li>Harassing, threatening, intimidating, or bullying other users or members of the Gloombook community.</li>
+          <li>Infringing the intellectual property, privacy, or other rights of third parties, including uploading content you do not own or have rights to.</li>
+          <li>Impersonating any person or entity, or misrepresenting your affiliation with any person or organisation.</li>
+          <li>Uploading or distributing malware, viruses, or any code designed to harm, disrupt, or gain unauthorised access to systems.</li>
+          <li>Scraping, crawling, or using automated tools to extract data from Gloombook without our express written consent.</li>
+          <li>Attempting to circumvent any security, access control, or content moderation features of the platform.</li>
+          <li>Using Gloombook for any commercial advertising, spam, or unsolicited promotional material.</li>
+          <li>Engaging in any conduct that disrupts the experience of other users or interferes with the normal operation of the platform.</li>
+        </ul>
+        <div class="highlight-box">
+          <strong>Important:</strong> Violations of these standards may result in immediate suspension or permanent termination of your account, removal of your content, and where appropriate, referral to relevant Indian law enforcement authorities. Certain violations may also constitute offences under the Information Technology Act, 2000 (including Sections 66, 67, and 79), the Indian Penal Code, 1860, or other applicable Indian laws.
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6 & 7: 2-col -->
+    <section class="terms-section reveal">
+      <div class="section-label"><span>Sections 6 & 7</span></div>
+      <div class="terms-grid-2">
+        <div class="terms-block">
+          <div class="terms-block-header">
+            <div class="icon-box"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+            <h3>Platform Availability & Service</h3>
+          </div>
+          <p>Gloombook is currently in a pre-launch phase and is being meticulously designed to reach a global scale. We strive to maintain consistent access to our services, but we do not guarantee that the platform will be available at all times, uninterrupted, or free of errors.</p>
+          <p>We reserve the right to modify, suspend, or discontinue any part of the platform — temporarily or permanently — without prior notice. Gloombook will not be liable to you or any third party for any such modification, suspension, or discontinuation.</p>
+          <p>We may carry out scheduled or emergency maintenance that may result in temporary unavailability. Where possible, we will provide advance notice.</p>
+        </div>
+        <div class="terms-block">
+          <div class="terms-block-header">
+            <div class="icon-box"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <h3>Disclaimer of Warranties</h3>
+          </div>
+          <p>Gloombook is provided on an "as is" and "as available" basis without warranties of any kind, either express or implied. To the fullest extent permitted by law, Gloombook disclaims all warranties, including but not limited to:</p>
+          <ul>
+            <li>Implied warranties of merchantability and fitness for a particular purpose.</li>
+            <li>That the platform will be error-free, secure, or continuously available.</li>
+            <li>That any content on the platform is accurate, complete, or up to date.</li>
+          </ul>
+          <p>Your use of Gloombook is entirely at your own risk.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: LIABILITY -->
+    <section class="terms-section reveal">
+      <div class="section-label"><span>Section 8</span></div>
+      <div class="terms-block">
+        <div class="terms-block-header">
+          <div class="icon-box"><i class="fa-solid fa-scale-balanced"></i></div>
+          <h3>Limitation of Liability</h3>
+        </div>
+        <p>To the maximum extent permitted by applicable law, Gloombook and its founders, employees, partners, and affiliates shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising out of or in connection with your use of the platform, including but not limited to:</p>
+        <ul>
+          <li>Loss of data, content, revenue, or profits.</li>
+          <li>Unauthorised access to or alteration of your content or account.</li>
+          <li>Any conduct or content of third parties on the platform.</li>
+          <li>Any interruption or cessation of access to the platform.</li>
+        </ul>
+        <p>In no event shall Gloombook's total cumulative liability to you for any claims arising from these Terms or your use of the platform exceed the greater of (a) the amount you paid to Gloombook in the twelve months preceding the claim, or (b) one hundred US dollars (USD $100).</p>
+        <p>To the extent permitted under the Information Technology Act, 2000 and the Consumer Protection Act, 2019 (India), certain implied warranties and liabilities cannot be excluded. In such cases, Gloombook's liability shall be limited to the maximum extent permitted under applicable Indian law.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 9 & 10: 2-col -->
+    <section class="terms-section reveal">
+      <div class="section-label"><span>Sections 9 & 10</span></div>
+      <div class="terms-grid-2">
+        <div class="terms-block">
+          <div class="terms-block-header">
+            <div class="icon-box"><i class="fa-solid fa-lock"></i></div>
+            <h3>Privacy & Data</h3>
+          </div>
+          <p>Your privacy is fundamental to who we are. Gloombook does not sell, rent, or share your personal data with advertisers or third parties for marketing purposes.</p>
+          <p>The data we collect — such as your name and email address during sign-up — is used solely to operate the platform, communicate important updates, and improve your experience. Our data practices are guided by the Information Technology Act, 2000, the IT (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011, and the Digital Personal Data Protection Act, 2023 (DPDPA).</p>
+          <p>By using Gloombook, you consent to the collection and use of your information as described in our Privacy Policy, which is incorporated into these Terms by reference.</p>
+          <p>You have the right to request deletion of your account and personal data at any time by contacting us at <strong><a href="mailto:support@gloombook.com" style="color:inherit;"><!--email_off-->support@gloombook.com<!--/email_off--></a></strong>.</p>
+        </div>
+
+        <div class="terms-block">
+          <div class="terms-block-header">
+            <div class="icon-box"><i class="fa-solid fa-earth-americas"></i></div>
+            <h3>International Users &amp; Global Privacy Laws</h3>
+          </div>
+          <p>Gloombook is operated from India and your data is processed and stored in India under Indian law. If you are accessing our platform from outside India, please note the following rights and obligations based on your region:</p>
+
+          <p style="font-weight:800; color:var(--text); margin-top:20px; margin-bottom:8px;">&#127466;&#127482; European Union &amp; EEA (GDPR)</p>
+          <p>If you are in the EU or EEA, your data is protected under the <strong>General Data Protection Regulation (GDPR) (EU) 2016/679</strong>. We acknowledge the following rights for EU/EEA users:</p>
+          <ul>
+            <li><strong>Right of Access (Art. 15):</strong> Request a copy of the personal data we hold about you.</li>
+            <li><strong>Right to Rectification (Art. 16):</strong> Request correction of inaccurate or incomplete data.</li>
+            <li><strong>Right to Erasure / Right to be Forgotten (Art. 17):</strong> Request deletion of your data where there is no compelling reason for continued processing.</li>
+            <li><strong>Right to Data Portability (Art. 20):</strong> Receive your data in a structured, machine-readable format.</li>
+            <li><strong>Right to Object (Art. 21):</strong> Object to processing of your data in certain circumstances.</li>
+            <li><strong>Right to Restrict Processing (Art. 18):</strong> Request limitation on how we use your data under certain conditions.</li>
+          </ul>
+          <p>By using Gloombook from the EU/EEA, you consent to the transfer of your data to India. To exercise any GDPR right, contact <strong><!--email_off-->support@gloombook.com<!--/email_off--></strong>. You may also lodge a complaint with your local Data Protection Authority (DPA).</p>
+
+          <p style="font-weight:800; color:var(--text); margin-top:22px; margin-bottom:8px;">&#127468;&#127463; United Kingdom (UK GDPR)</p>
+          <p>Following Brexit, the UK applies the <strong>UK GDPR</strong> and the <strong>Data Protection Act 2018</strong>, which closely mirror the EU GDPR. UK users hold the same rights listed above. You may also contact the <strong>Information Commissioner's Office (ICO)</strong> at ico.org.uk with any concerns about our data handling.</p>
+
+          <p style="font-weight:800; color:var(--text); margin-top:22px; margin-bottom:8px;">&#127482;&#127480; United States</p>
+          <p>US users should be aware of the following applicable laws:</p>
+          <ul>
+            <li><strong>COPPA (1998):</strong> We do not knowingly collect data from children under 13. Any such data discovered will be deleted immediately.</li>
+            <li><strong>CCPA / CPRA (California):</strong> California residents have the right to know what data we collect, the right to delete it, the right to opt out of its sale (we do not sell your data), and the right to non-discrimination for exercising these rights.</li>
+            <li><strong>Virginia CDPA, Colorado CPA, Connecticut CTDPA:</strong> Residents of these states have similar rights including access, correction, deletion, and portability of personal data.</li>
+            <li><strong>CAN-SPAM Act:</strong> All marketing emails from Gloombook will include a clear opt-out mechanism. We will honour all unsubscribe requests within 10 business days.</li>
+          </ul>
+
+          <p style="font-weight:800; color:var(--text); margin-top:22px; margin-bottom:8px;">&#127462;&#127482; Australia</p>
+          <p>Australian users are protected under the <strong>Privacy Act 1988 (Cth)</strong> and the <strong>Australian Privacy Principles (APPs)</strong>. You have the right to access and correct your personal information. Data transfers to India are permitted under APP 8, provided we take reasonable steps to ensure compliance with the APPs. You may contact the <strong>Office of the Australian Information Commissioner (OAIC)</strong> at oaic.gov.au with any concerns.</p>
+
+          <p style="font-weight:800; color:var(--text); margin-top:22px; margin-bottom:8px;">&#127464;&#127462; Canada</p>
+          <p>Canadian users are protected under <strong>PIPEDA (Personal Information Protection and Electronic Documents Act)</strong> and applicable provincial laws such as Quebec's Law 25 (Bill 64). You have the right to access your personal information, challenge its accuracy, and withdraw consent for non-essential processing. You may contact the <strong>Office of the Privacy Commissioner of Canada</strong> at priv.gc.ca with any concerns.</p>
+
+          <p style="font-weight:800; color:var(--text); margin-top:22px; margin-bottom:8px;">&#127463;&#127479; Brazil</p>
+          <p>Brazilian users are protected under the <strong>Lei Geral de Prote&ccedil;&atilde;o de Dados (LGPD) — Law No. 13,709/2018</strong>. You have the right to access, correct, delete, and port your personal data, as well as the right to revoke consent. You may contact the <strong>Autoridade Nacional de Prote&ccedil;&atilde;o de Dados (ANPD)</strong> with any complaints.</p>
+
+          <p style="font-weight:800; color:var(--text); margin-top:22px; margin-bottom:8px;">&#127466;&#127462; United Arab Emirates</p>
+          <p>UAE users are subject to the <strong>Federal Decree-Law No. 45 of 2021 on the Protection of Personal Data (PDPL)</strong>. You have the right to access, correct, and request deletion of your personal data. Cross-border data transfers from the UAE to India are subject to adequate safeguards as required under the PDPL.</p>
+
+          <p style="font-weight:800; color:var(--text); margin-top:22px; margin-bottom:8px;">&#127470;&#127472; Rest of the World</p>
+          <p>Regardless of your location, by using Gloombook, you:</p>
+          <ul>
+            <li>Acknowledge that your data will be transferred to and processed in India under Indian law.</li>
+            <li>Are responsible for ensuring your use of Gloombook complies with the laws applicable in your own jurisdiction.</li>
+            <li>Consent to the collection and use of your data as described in these Terms and our Privacy Policy.</li>
+            <li>Understand that Gloombook does not sell, rent, or share your personal data with third parties for marketing purposes, regardless of jurisdiction.</li>
+            <li>Retain the right to contact us at any time to request access to, correction of, or deletion of your personal data.</li>
+          </ul>
+          <div class="highlight-box">
+            <strong>Important Notice:</strong> Gloombook is a growing platform operated from India. While we have made good-faith efforts to acknowledge applicable international privacy laws, these Terms do not constitute full legal compliance in every jurisdiction. If you have specific legal concerns about how your data is processed, please contact us at <strong><!--email_off-->support@gloombook.com<!--/email_off--></strong> before using the platform. We are committed to working with you to address any concerns.
+          </div>
+        </div>
+
+        <div class="terms-block">
+          <div class="terms-block-header">
+            <div class="icon-box"><i class="fa-solid fa-right-from-bracket"></i></div>
+            <h3>Account Termination</h3>
+          </div>
+          <p>You may delete your Gloombook account at any time. Upon deletion, your profile and uploaded content will be removed from public view, subject to our data retention obligations.</p>
+          <p>Gloombook reserves the right to suspend or permanently terminate your account at any time, with or without notice, if we determine at our sole discretion that you have violated these Terms, engaged in fraudulent activity, or pose a risk to the safety of our community.</p>
+          <p>Upon termination, your license to use the platform immediately ceases. Provisions of these Terms that by their nature should survive termination — including intellectual property, limitation of liability, and governing law — shall continue to apply.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 11: GOVERNING LAW -->
+    <section class="terms-section reveal">
+      <div class="section-label"><span>Section 11</span></div>
+      <div class="terms-block">
+        <div class="terms-block-header">
+          <div class="icon-box"><i class="fa-solid fa-gavel"></i></div>
+          <h3>Governing Law & Dispute Resolution</h3>
+        </div>
+        <p>These Terms of Use shall be governed by and construed in accordance with the laws of the <strong>Republic of India</strong>, without regard to its conflict of law provisions. By using Gloombook, you agree to submit to the exclusive jurisdiction of the competent courts in India.</p>
+        <p>In particular, these Terms are subject to the following Indian legislation:</p>
+        <ul>
+          <li><strong>Information Technology Act, 2000</strong> (and its amendments) — governs electronic commerce, cybercrime, and online intermediary liability.</li>
+          <li><strong>IT (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021</strong> — sets due diligence obligations for platforms like Gloombook.</li>
+          <li><strong>Digital Personal Data Protection Act, 2023 (DPDPA)</strong> — governs how we collect, store, and process your personal data.</li>
+          <li><strong>Consumer Protection Act, 2019</strong> — provides rights and remedies for consumers using digital services in India.</li>
+          <li><strong>Indian Copyright Act, 1957</strong> — governs intellectual property rights over user-generated and platform content.</li>
+          <li><strong>Indian Contract Act, 1872</strong> — governs the formation and enforceability of these Terms as a legally binding agreement.</li>
+        </ul>
+        <p><strong>Dispute Resolution:</strong> In the event of any dispute or claim arising out of or relating to these Terms or your use of Gloombook, the parties shall first attempt to resolve the matter through good-faith negotiation within 30 days of written notice submitted to <strong><!--email_off-->support@gloombook.com<!--/email_off--></strong>.</p>
+        <p>If the dispute cannot be resolved through negotiation, it shall be referred to and finally resolved by binding arbitration under the <strong>Arbitration and Conciliation Act, 1996 (India)</strong>. The seat and venue of arbitration shall be India. The proceedings shall be conducted in the English language by a sole arbitrator mutually agreed upon by the parties.</p>
+        <p>You agree that any dispute resolution proceedings will be conducted on an individual basis and not as part of a class action or representative proceeding.</p>
+        <p>Nothing in this section prevents either party from approaching a court of competent jurisdiction in India for urgent injunctive or interim relief to prevent irreparable harm.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 12: CHANGES -->
+    <section class="terms-section reveal">
+      <div class="section-label"><span>Section 12</span></div>
+      <div class="terms-block">
+        <div class="terms-block-header">
+          <div class="icon-box"><i class="fa-solid fa-rotate"></i></div>
+          <h3>Changes to These Terms</h3>
+        </div>
+        <p>Gloombook is an evolving platform and we may update these Terms from time to time to reflect changes in our services, legal requirements, or community standards. We will notify registered users of any material changes via email or a prominent notice on the platform.</p>
+        <p>The date at the top of this page ("Last Updated") will always reflect when the most recent revision was made. We encourage you to review these Terms periodically.</p>
+        <p>Your continued use of Gloombook after any such changes constitutes your acceptance of the new Terms. If you do not agree to the updated Terms, you must stop using the platform.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="terms-section reveal">
+      <div class="section-label"><span>Contact Us</span></div>
+      <div class="terms-block">
+        <div class="terms-block-header">
+          <div class="icon-box"><i class="fa-solid fa-envelope"></i></div>
+          <h3>Questions & Contact</h3>
+        </div>
+        <p>If you have any questions, concerns, or requests relating to these Terms of Use, please reach out to us. We are committed to responding promptly and transparently.</p>
+        <ul>
+          <li>Email: <strong><a href="mailto:support@gloombook.com" style="color:inherit;"><!--email_off-->support@gloombook.com<!--/email_off--></a></strong></li>
+          <li>Twitter/X: <strong>@gloombook11</strong></li>
+          <li>Instagram: <strong>@gloombook</strong></li>
+        </ul>
+        <p style="margin-top: 14px;">We aim to respond to all enquiries within 5 business days.</p>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="cta-block reveal">
+      <h2>You're part of the sanctuary.</h2>
+      <p>These terms exist to protect you and every creator who calls Gloombook home.</p>
+      <a href="index.html" class="btn-back">Back to Home</a>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div>&copy; 2026 GLOOMBOOK</div>
+    <div class="footer-links">
+      <a href="https://x.com/gloombook11" target="_blank">Twitter</a>
+      <a href="https://www.instagram.com/gloombook" target="_blank">Instagram</a>
+      <a href="https://www.reddit.com/user/gloombook/" target="_blank">Reddit</a>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+    <script>
+    // Dynamic text cycler
+    const textElement = document.getElementById('dynamic-text');
+    const words = ["Use.", "Agreement.", "Respect.", "Trust.", "Safety."];
+    let index = 0;
+    function cycleText() {
+      textElement.style.opacity = 0;
+      setTimeout(() => {
+        index = (index + 1) % words.length;
+        textElement.innerText = words[index];
+        textElement.style.opacity = 1;
+      }, 500);
+    }
+    setInterval(cycleText, 3000);
+    textElement.style.transition = 'opacity 0.5s ease';
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Back to top button
+    const backToTopBtn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 300) {
+        backToTopBtn.classList.add('visible');
+      } else {
+        backToTopBtn.classList.remove('visible');
+      }
+    });
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Parallax blobs (desktop only)
+    if (window.innerWidth >= 768) {
+      window.addEventListener('scroll', () => {
+        const scroll = window.pageYOffset;
+        document.getElementById('blob1').style.transform = 'translateX(30%) translateY(' + (scroll * 0.2) + 'px)';
+                document.getElementById('blob2').style.transform = 'translateX(-30%) translateY(' + (scroll * -0.15) + 'px)';
+      });
+    }
+  </script>
+</body>
+</html>

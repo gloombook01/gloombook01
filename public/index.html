@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gloombook</title>
+  <link rel="icon" type="image/jpg" href="./images/logo.jpeg">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/65f33feb35.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #0a0a0a;
+      --muted: #4a5a75;
+      --border: #dfe3eb;
+      --success: #16a34a;
+      --success-light: #f0fdf4;
+      --error: #dc2626;
+      --error-light: #fef2f2;
+      --shadow: 0 10px 24px rgba(16, 24, 40, 0.06);
+    }
+
+    /* --- RESET & BASE --- */
+    *, *::before, *::after { box-sizing: border-box; outline: none; margin: 0; padding: 0; }
+    html, body { overflow-x: hidden; max-width: 100%; }
+
+    .u-root, .u-root * { box-sizing: border-box; }
+    .u-font { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .u-bg { background: var(--bg); }
+    .u-wrap { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 100px 20px 40px; text-align: center; }
+    .container { width: min(600px, 100%); z-index: 10; }
+
+    /* --- HEADER --- */
+    .site-header {
+      position: fixed; top: 0; left: 0;
+      width: 100%; height: 72px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 16px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+    }
+
+    @media (min-width: 600px) { .site-header { padding: 0 32px; } }
+    @media (min-width: 1024px) { .site-header { padding: 0 5%; } }
+
+    .header-logo { height: 40px; display: flex; align-items: center; }
+    .header-logo img { height: 100%; width: auto; border-radius: 6px; }
+    .header-logo h2 { font-size: 18px; font-weight: 800; letter-spacing: -0.5px; }
+
+    .nav-links { display: flex; gap: 10px; align-items: center; }
+    .nav-link { text-decoration: none; color: var(--muted); font-size: 12px; font-weight: 600; transition: color 0.2s; white-space: nowrap; }
+    .nav-link:hover { color: var(--text); }
+
+    /* Hide less important nav links on very small screens */
+    @media (max-width: 400px) { .nav-link.hide-xs { display: none; } }
+    @media (min-width: 600px) { .nav-link { font-size: 14px; } .nav-links { gap: 24px; } }
+
+    /* --- HERO LOGO --- */
+    .hero__logo { margin: 0 auto 14px; width: 140px; }
+    @media (min-width: 480px) { .hero__logo { width: 180px; } }
+    .hero__logo img { width: 100%; height: auto; display: block; }
+
+    /* --- PILL --- */
+    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border: 1px solid var(--border); border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 20px; }
+    .pill__dot { width: 9px; height: 9px; flex-shrink: 0; border-radius: 50%; background: var(--success); animation: dot-blink 1.5s infinite ease-in-out; }
+    @keyframes dot-blink { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.3; transform: scale(0.8); } }
+
+    /* --- HEADLINE --- */
+    .headline { margin: 0; font-size: clamp(28px, 8vw, 64px); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; }
+    .headline #dynamic-text { color: #ff4d4d; display: inline-block; transition: opacity 0.5s ease; }
+
+    /* --- LEAD --- */
+    .lead { margin: 20px auto 32px; color: var(--muted); font-size: clamp(15px, 4vw, 18px); line-height: 1.65; max-width: 500px; }
+
+    /* --- BUTTONS --- */
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .btn { padding: 14px 26px; border-radius: 18px; font-weight: 700; font-size: 15px; transition: all 0.2s; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+    @media (min-width: 480px) { .btn { padding: 16px 32px; font-size: 16px; border-radius: 20px; } }
+    .btn--primary { background: var(--text); color: white; }
+    .btn--primary:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+    .btn--secondary { background: transparent; color: var(--text); border: 1.5px solid var(--text); }
+    .btn--secondary:hover { background: #f8f9fc; transform: translateY(-3px); }
+
+    /* --- MODAL --- */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.5); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center;
+      z-index: 1100; padding: 16px;
+    }
+    .modal-card { background: white; width: min(450px, 100%); padding: 28px 24px; border-radius: 24px; text-align: left; position: relative; animation: slideUp 0.3s forwards; }
+    @media (min-width: 480px) { .modal-card { padding: 32px; } }
+    @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 8px; color: var(--muted); }
+    .form-group input { width: 100%; padding: 13px 14px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 15px; font-family: inherit; color: var(--text); transition: border-color 0.2s; }
+    .form-group input:focus { border-color: var(--text); }
+    .privacy-notice { font-size: 12px; color: var(--muted); background: #f8f9fc; padding: 14px 16px; border-radius: 12px; margin-bottom: 20px; line-height: 1.5; }
+
+    /* --- STATUS CARDS --- */
+    .status-container { text-align: center; animation: fadeIn 0.4s ease-out; }
+    .status-icon { font-size: 44px; margin-bottom: 14px; display: block; }
+    .status-title { font-weight: 800; font-size: clamp(20px, 5vw, 28px); margin: 0 0 8px; }
+    .status-msg { color: var(--muted); line-height: 1.5; margin-bottom: 24px; font-size: 15px; }
+    .success-icon, .success-title { color: var(--success); }
+    .error-icon, .error-title { color: var(--error); }
+    @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+    /* --- FOOTER --- */
+    .footer { display: grid; gap: 24px; justify-items: center; margin-top: 48px; }
+    .visitor-box {
+      font-size: 12px; color: var(--muted); background: #f8f9fc;
+      padding: 9px 16px; border-radius: 99px; border: 1px solid var(--border);
+      display: flex; align-items: center; gap: 8px;
+      flex-wrap: wrap; justify-content: center;
+    }
+    @media (min-width: 400px) { .visitor-box { font-size: 13px; gap: 12px; padding: 10px 20px; } }
+    .social { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+    .social__link { font-size: 22px; color: var(--text); opacity: 0.8; transition: 0.2s; text-decoration: none; }
+    .social__link:hover { opacity: 1; transform: translateY(-4px); }
+  </style>
+</head>
+
+<body class="u-root theme u-font u-bg">
+
+  <header class="site-header">
+    <div class="header-logo">
+      <h2>GLOOMBOOK</h2>
+    </div>
+    <nav class="nav-links">
+      <a href="./aboutus.html" class="nav-link">About Us</a>
+      <a href="./privacy-policy.html" class="nav-link hide-xs">Privacy Policy</a>
+      <a href="./termsofuse.html" class="nav-link hide-xs">Terms of Use</a>
+    </nav>
+  </header>
+
+  <div class="u-wrap">
+    <main class="container content-section">
+      <div class="hero__logo"><img src="./images/logo.png" alt="Gloombook Logo"></div>
+      <div class="pill"><span class="pill__dot"></span><span>Under Construction</span></div>
+      <h1 class="headline">Gloombook is coming<br>for <span id="dynamic-text">Audio.</span></h1>
+      <p class="lead">We're meticulously designing a new digital experience. Join the community to get updates as we prepare for launch.</p>
+      <div class="cta-row">
+        <button class="btn btn--primary" id="open-modal-btn"><i class="fa-solid fa-bell"></i> Notify Me</button>
+        <a class="btn btn--secondary" href="mailto:support@gloombook.com">Get in Touch</a>
+      </div>
+    </main>
+
+    <footer class="container footer">
+      <div class="visitor-box">
+        <span><strong id="visitor-count">0</strong> total visitors</span>
+        <span style="opacity: 0.3;">•</span>
+        <span><strong id="device-count">0</strong> from this device</span>
+      </div>
+      <nav class="social">
+        <a class="social__link" href="https://x.com/gloombook11"><i class="fa-brands fa-x-twitter"></i></a>
+        <a class="social__link" href="https://www.instagram.com/gloombook"><i class="fa-brands fa-instagram"></i></a>
+        <a class="social__link" href="https://www.reddit.com/user/gloombook/"><i class="fa-brands fa-reddit-alien"></i></a>
+        <a class="social__link" href="mailto:support@gloombook.com"><i class="fa-solid fa-envelope"></i></a>
+      </nav>
+    </footer>
+  </div>
+
+  <div class="modal-overlay" id="notify-modal">
+    <div class="modal-card" id="modal-card-content">
+      <div id="form-container">
+        <h3>Stay Updated</h3>
+        <p style="color:var(--muted); margin-bottom: 24px;">Enter your details to receive news about Gloombook updates.</p>
+        <form id="notify-form">
+          <div class="form-group"><label>NAME</label><input type="text" id="usrnm" placeholder="Your Name" required></div>
+          <div class="form-group"><label>EMAIL</label><input type="email" id="usrmail" placeholder="email@example.com" required></div>
+          <div class="privacy-notice"><strong>Privacy:</strong> We only use your data to notify you about Gloombook readiness. No spam, ever.</div>
+          <button type="submit" id="submit-btn" class="btn btn--primary" style="width: 100%; justify-content: center;">Notify Me</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- UI logic runs independently of Firebase -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+      // --- Dynamic Text Cycler ---
+      const textElement = document.getElementById('dynamic-text');
+      const words = ["Audio.", "Video.", "Writing.", "Creators.", "the Brave."];
+      let wordIndex = 0;
+      function cycleText() {
+        textElement.style.opacity = 0;
+        setTimeout(() => {
+          wordIndex = (wordIndex + 1) % words.length;
+          textElement.innerText = words[wordIndex];
+          textElement.style.opacity = 1;
+        }, 500);
+      }
+      setInterval(cycleText, 3000);
+
+      // --- Modal Management ---
+      const modal = document.getElementById('notify-modal');
+      const formContainer = document.getElementById('form-container');
+
+      window.toggleModal = (show) => {
+        modal.style.display = show ? 'flex' : 'none';
+        if (!show) {
+          setTimeout(() => {
+            formContainer.style.display = 'block';
+            const dynamicCard = document.querySelector('.status-container');
+            if (dynamicCard) dynamicCard.remove();
+          }, 300);
+        }
+      };
+
+      document.getElementById('open-modal-btn').onclick = () => window.toggleModal(true);
+      modal.onclick = (e) => { if (e.target === modal) window.toggleModal(false); };
+
+      // --- Success Card ---
+      window.showSuccessCard = (name) => {
+        const modalContent = document.getElementById('modal-card-content');
+        formContainer.style.display = 'none';
+        modalContent.insertAdjacentHTML('beforeend', `
+          <div class="status-container">
+            <i class="fa-solid fa-circle-check status-icon success-icon"></i>
+            <h3 class="status-title success-title">Thank You, ${name}!</h3>
+            <p class="status-msg">You've been successfully added to our community list. We'll reach out soon with exciting updates.</p>
+            <button class="btn btn--primary" style="width:100%;justify-content:center;" onclick="window.toggleModal(false)">Close</button>
+          </div>
+        `);
+      };
+
+      // --- Error Card ---
+      window.showErrorCard = (email) => {
+        const modalContent = document.getElementById('modal-card-content');
+        formContainer.style.display = 'none';
+        modalContent.insertAdjacentHTML('beforeend', `
+          <div class="status-container">
+            <i class="fa-solid fa-circle-exclamation status-icon error-icon"></i>
+            <h3 class="status-title error-title">Already Signed Up</h3>
+            <p class="status-msg">The email <strong>${email}</strong> is already on our mailing list. Stay tuned for updates!</p>
+            <button class="btn btn--secondary" id="try-again-btn" style="width:100%;justify-content:center;">Try Another Email</button>
+          </div>
+        `);
+        document.getElementById('try-again-btn').onclick = () => {
+          document.querySelector('.status-container')?.remove();
+          formContainer.style.display = 'block';
+        };
+      };
+
+      // --- Device Visit Counter ---
+      const VISITS_KEY = 'gloombook_device_visits';
+      let deviceVisits = Number(localStorage.getItem(VISITS_KEY) || 0) + 1;
+      localStorage.setItem(VISITS_KEY, deviceVisits);
+      document.getElementById('device-count').textContent = deviceVisits.toLocaleString();
+
+    });
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp, query, where, getDocs, doc, getDoc, updateDoc, increment, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    // --- PASTE YOUR FIREBASE CONFIG HERE ---
+    const firebaseConfig = {
+      apiKey: "AIzaSyBVvwNRtc2dgWWuZGXoIJb_TmTJzC-_gPs",
+      authDomain: "gloombook-ff6e9.firebaseapp.com",
+      projectId: "gloombook-ff6e9",
+      storageBucket: "gloombook-ff6e9.firebasestorage.app",
+      messagingSenderId: "1033244491959",
+      appId: "1:1033244491959:web:50805a91e36b78adbc0d32",
+      measurementId: "G-P4E4PT67JV"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    async function updateVisitorCount() {
+      const visitorRef = doc(db, "stats", "visitors");
+      try {
+        const docSnap = await getDoc(visitorRef);
+        if (docSnap.exists()) {
+          await updateDoc(visitorRef, { total: increment(1) });
+        } else {
+          await setDoc(visitorRef, { total: 1 });
+        }
+        const updatedSnap = await getDoc(visitorRef);
+        document.getElementById("visitor-count").textContent = updatedSnap.data().total.toLocaleString();
+      } catch (err) { console.error("Stats Error:", err); }
+    }
+    updateVisitorCount();
+
+    // --- Form Submission ---
+    document.getElementById("notify-form").onsubmit = async (e) => {
+      e.preventDefault();
+      const submitBtn = document.getElementById('submit-btn');
+      const name = document.getElementById("usrnm").value.trim();
+      const email = document.getElementById("usrmail").value.trim();
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Processing...";
+
+      try {
+        const q = query(collection(db, "subscribers"), where("email", "==", email));
+        const querySnapshot = await getDocs(q);
+
+        if (!querySnapshot.empty) {
+          window.showErrorCard(email);
+        } else {
+          await addDoc(collection(db, "subscribers"), { name, email, createdAt: serverTimestamp() });
+          window.showSuccessCard(name);
+          e.target.reset();
+        }
+      } catch (err) {
+        alert("Something went wrong. Please check your internet and try again.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Notify Me";
+      }
+    };
+  </script>
+</body>
+</html>
